@@ -16,6 +16,7 @@ namespace Spacefly
         public int MaxCombo;
         public int Shields;
         public bool Completed;
+        public int Bonus;
     }
 
     public sealed class MenuButton
@@ -462,11 +463,14 @@ namespace Spacefly
             string newBest = s.NewBest
                 ? "<size=26><color=#FFD166><b>NEW BEST</b></color></size>"
                 : "<size=24><color=#9FB6D9>BEST " + SpaceflyStyle.FormatScore(s.Best) + "</color></size>";
+            string bonus = s.Bonus > 0
+                ? "   •   Finish bonus +" + s.Bonus
+                : string.Empty;
             return "<size=24><color=#9FB6D9>FINAL SCORE</color></size>\n"
                 + "<size=68><b>" + SpaceflyStyle.FormatScore(s.Score) + "</b></size>   " + newBest + "\n"
                 + "<size=24><color=#C7D8F2>Rings " + s.RingsPassed + " / " + s.RingsSeen
                 + "   •   Perfect " + s.Perfects + "   •   Stardust " + s.Stardust + "</color></size>\n"
-                + "<size=24><color=#C7D8F2>Top combo ×" + s.MaxCombo + "   •   Shields left " + s.Shields + "</color></size>";
+                + "<size=24><color=#C7D8F2>Top combo ×" + s.MaxCombo + "   •   Shields " + s.Shields + bonus + "</color></size>";
         }
 
         private void BuildHud()
@@ -566,7 +570,7 @@ namespace Spacefly
 
             launchLabelText = AddText(menuCanvas, "Launch Label", "PINCH TO LAUNCH", 28, SpaceflyStyle.Gold, TextAnchor.MiddleCenter,
                 new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, -262f), new Vector2(820f, 44f), FontStyle.Bold);
-            launchSubhintText = AddText(menuCanvas, "Launch Subhint", "or poke the orb with your fingertip", 19, SpaceflyStyle.Muted,
+            launchSubhintText = AddText(menuCanvas, "Launch Subhint", "point at the orb and pinch", 19, SpaceflyStyle.Muted,
                 TextAnchor.MiddleCenter, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, -302f), new Vector2(820f, 28f));
 
             bestMenuText = AddText(menuCanvas, "Best Menu", "BEST  0", 22, SpaceflyStyle.Muted, TextAnchor.UpperLeft,
