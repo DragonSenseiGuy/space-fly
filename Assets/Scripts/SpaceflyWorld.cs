@@ -670,7 +670,7 @@ namespace Spacefly
             cockpitVisual = new GameObject("Cockpit Visual").transform;
             cockpitVisual.SetParent(CockpitRoot, false);
 
-            cockpitHullMaterial = CreateSurface("Cockpit Hull", SpaceflyStyle.Hex("#0A1326"), Color.black, 0f,
+            cockpitHullMaterial = CreateSurface("Cockpit Hull", SectorPalette.Hex("#0A1326"), Color.black, 0f,
                 SpaceflyStyle.WithAlpha(SpaceflyStyle.Cyan, 0.55f), 2.8f);
             cockpitHullMaterial.SetVector("_LightDir", new Vector4(-0.35f, 0.55f, -0.75f, 0f));
             cockpitTrimMaterial = CreateSurface("Cockpit Trim", SpaceflyStyle.Cyan * 0.35f, SpaceflyStyle.Cyan, 2.4f,
@@ -791,7 +791,7 @@ namespace Spacefly
                 rock.Root = new GameObject("Debris " + i).transform;
                 rock.Root.SetParent(TrackRoot, false);
 
-                rock.BodyMaterial = CreateSurface("Debris Rock " + i, SpaceflyStyle.Hex("#2A2338"), SpaceflyStyle.Coral, 0.12f,
+                rock.BodyMaterial = CreateSurface("Debris Rock " + i, SectorPalette.Hex("#2A2338"), SpaceflyStyle.Coral, 0.12f,
                     SpaceflyStyle.Coral, 1.9f);
                 rock.GlowMaterial = CreateAdditive("Debris Glow " + i, SpaceflyStyle.WithAlpha(SpaceflyStyle.Coral, 0.7f), 0.7f);
 
