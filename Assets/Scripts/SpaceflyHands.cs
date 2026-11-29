@@ -99,6 +99,14 @@ namespace Spacefly
         private bool simPinchEnded;
         private bool nativeWarningLogged;
 
+        private const int JointPalm = 0;
+        private const int JointWrist = 1;
+        private const int JointThumbTip = 5;
+        private const int JointIndexProximal = 7;
+        private const int JointIndexDistal = 9;
+        private const int JointIndexTip = 10;
+        private const int JointMiddleTip = 15;
+
         private static readonly int[] BoneFrom =
         {
             1, 2, 3, 4,
@@ -272,14 +280,14 @@ namespace Spacefly
                 hand.JointRadii[i] = hand.JointLocations.jointLocations[i].radius;
             }
 
-            hand.Palm = hand.Joints[(int)HandJoint.JointPalm];
-            hand.Wrist = hand.Joints[(int)HandJoint.JointWrist];
-            hand.ThumbTip = hand.Joints[(int)HandJoint.JointThumbTip];
-            hand.IndexTip = hand.Joints[(int)HandJoint.JointIndexTip];
-            hand.IndexProximal = hand.Joints[(int)HandJoint.JointIndexProximal];
-            hand.IndexDistal = hand.Joints[(int)HandJoint.JointIndexDistal];
-            hand.MiddleTip = hand.Joints[(int)HandJoint.JointMiddleTip];
-            hand.PalmRotation = trackingRoot.rotation * hand.JointLocations.jointLocations[(int)HandJoint.JointPalm].pose.Orientation.ToQuat();
+            hand.Palm = hand.Joints[JointPalm];
+            hand.Wrist = hand.Joints[JointWrist];
+            hand.ThumbTip = hand.Joints[JointThumbTip];
+            hand.IndexTip = hand.Joints[JointIndexTip];
+            hand.IndexProximal = hand.Joints[JointIndexProximal];
+            hand.IndexDistal = hand.Joints[JointIndexDistal];
+            hand.MiddleTip = hand.Joints[JointMiddleTip];
+            hand.PalmRotation = trackingRoot.rotation * hand.JointLocations.jointLocations[JointPalm].pose.Orientation.ToQuat();
 
             hand.PinchDistance = Vector3.Distance(hand.IndexTip, hand.ThumbTip);
             hand.PinchStrength = Mathf.InverseLerp(0.058f, 0.018f, hand.PinchDistance);
@@ -494,7 +502,7 @@ namespace Spacefly
                 Transform joint = visual.Joints[i];
                 float radius = hand.JointRadii[i];
                 float scale = Mathf.Clamp(radius * 1.55f, 0.009f, 0.024f);
-                if (i == (int)HandJoint.JointPalm) scale = Mathf.Max(scale, 0.016f);
+                if (i == JointPalm) scale = Mathf.Max(scale, 0.016f);
                 joint.position = hand.Joints[i];
                 joint.localScale = Vector3.one * scale;
             }
