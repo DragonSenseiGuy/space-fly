@@ -269,6 +269,9 @@ namespace Spacefly
                 return;
             }
 
+#if !ENABLE_PICO_XR_SDK
+            return;
+#else
             hand.Tracked = true;
             float previousSeen = hand.LastSeenTime;
             hand.LastSeenTime = time;
@@ -319,6 +322,7 @@ namespace Spacefly
                 hand.AimPosition = hand.IndexTip;
                 hand.AimRotation = Quaternion.LookRotation(dir.normalized, cam.transform.up);
             }
+#endif
         }
 
         private void UpdateSteer(float dt, Vector2 simulatedSteer)
