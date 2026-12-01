@@ -813,6 +813,7 @@ namespace Spacefly
                 spark.Root = new GameObject("Spark " + i).transform;
                 spark.Root.SetParent(sparksRoot, false);
                 spark.Material = CreateAdditive("Spark Material " + i, Color.white, 2.4f);
+                spark.Material.SetTexture("_MainTex", Texture2D.whiteTexture);
                 spark.Mesh = MakeMeshObject("Spark Mesh", crystalMesh, spark.Material, spark.Root, Vector3.zero,
                     Vector3.one, Quaternion.identity);
                 spark.Root.gameObject.SetActive(false);
