@@ -116,6 +116,10 @@ namespace Spacefly
         {
             cam = targetCamera;
             font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            if (font == null)
+            {
+                font = Font.CreateDynamicFontFromOSFont(new[] { "Arial", "Helvetica", "Roboto", "Noto Sans" }, 32);
+            }
             glowTexture = Resources.Load<Texture2D>("Spacefly/Textures/glow");
             if (glowTexture == null) glowTexture = Texture2D.whiteTexture;
 
@@ -169,6 +173,17 @@ namespace Spacefly
 
             if (bestMenuText != null) bestMenuText.text = "BEST  " + SpaceflyStyle.FormatScore(best);
             SetMuted(isMuted);
+
+            if (mode == MenuMode.Results)
+            {
+                controlsPanel.rectTransform.sizeDelta = new Vector2(940f, 215f);
+                controlsPanel.rectTransform.anchoredPosition = new Vector2(0f, -12f);
+            }
+            else
+            {
+                controlsPanel.rectTransform.sizeDelta = new Vector2(840f, 150f);
+                controlsPanel.rectTransform.anchoredPosition = new Vector2(0f, -18f);
+            }
 
             if (mode == MenuMode.Title)
             {
@@ -576,7 +591,7 @@ namespace Spacefly
             bestMenuText = AddText(menuCanvas, "Best Menu", "BEST  0", 22, SpaceflyStyle.Muted, TextAnchor.UpperLeft,
                 new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(44f, -30f), new Vector2(420f, 30f));
             muteLabelText = AddText(menuCanvas, "Mute Label", "SOUND ON", 22, SpaceflyStyle.Muted, TextAnchor.UpperRight,
-                new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-44f, -30f), new Vector2(320f, 30f));
+                new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-150f, -42f), new Vector2(280f, 30f));
         }
 
         private void BuildButtons()
