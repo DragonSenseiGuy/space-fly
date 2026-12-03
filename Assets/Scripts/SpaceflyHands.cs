@@ -233,7 +233,8 @@ namespace Spacefly
                     if (ok)
                     {
                         bool aimOk = PXR_HandTracking.GetAimState(type, ref hand.AimState);
-                        if (aimOk && (hand.AimState.aimStatus & HandAimStatus.AimComputed) != 0)
+                        HandAimStatus requiredAim = HandAimStatus.AimComputed | HandAimStatus.AimRayValid;
+                        if (aimOk && (hand.AimState.aimStatus & requiredAim) == requiredAim)
                         {
                             hand.AimValid = true;
                             hand.AimPosition = trackingRoot.TransformPoint(hand.AimState.aimRayPose.Position.ToVector3());
