@@ -517,8 +517,8 @@ namespace Spacefly
             for (int i = 0; i < shieldPips.Length; i++)
             {
                 Image pip = AddImage(hudCanvas, "Shield Pip " + i, SpaceflyStyle.Mint,
-                    new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(1f, 1f),
-                    new Vector2(-44f - i * 32f, -100f), new Vector2(20f, 20f));
+                    new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 0.5f),
+                    new Vector2(-54f - i * 32f, -112f), new Vector2(20f, 20f));
                 pip.rectTransform.localRotation = Quaternion.Euler(0f, 0f, 45f);
                 shieldPips[i] = pip;
             }
