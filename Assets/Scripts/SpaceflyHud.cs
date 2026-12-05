@@ -496,6 +496,14 @@ namespace Spacefly
                 new Vector2(0f, 0f), new Vector2(1f, 1f), new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero);
             Stretch(damageFlash.rectTransform);
 
+            Color hudPanel = new Color(0.025f, 0.045f, 0.10f, 0.50f);
+            AddImage(hudCanvas, "Score Panel", hudPanel, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(0f, 1f),
+                new Vector2(24f, -16f), new Vector2(340f, 200f));
+            AddImage(hudCanvas, "Time Panel", hudPanel, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0.5f, 1f),
+                new Vector2(0f, -16f), new Vector2(230f, 120f));
+            AddImage(hudCanvas, "Status Panel", hudPanel, new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(1f, 1f),
+                new Vector2(-24f, -16f), new Vector2(370f, 200f));
+
             AddText(hudCanvas, "Score Label", "SCORE", 22, SpaceflyStyle.Muted, TextAnchor.UpperLeft,
                 new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(44f, -28f), new Vector2(360f, 28f));
             scoreText = AddText(hudCanvas, "Score", "0", 68, SpaceflyStyle.White, TextAnchor.UpperLeft,
