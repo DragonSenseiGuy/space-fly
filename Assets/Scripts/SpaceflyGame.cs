@@ -598,14 +598,14 @@ namespace Spacefly
                 Color burstColor = perfect ? SpaceflyStyle.Gold : SpaceflyStyle.Sectors[sector].Primary;
                 world.Burst(new Vector3(dx, dy, 1.35f), burstColor, perfect ? 16 : 10, perfect ? 3.2f : 2.3f);
                 hud.ShowPopup((perfect ? "PERFECT  +" : "+") + points,
-                    perfect ? SpaceflyStyle.Gold : SpaceflyStyle.White, 128f);
+                    perfect ? SpaceflyStyle.Gold : SpaceflyStyle.White, 146f);
                 reticlePulse = 1f;
             }
             else
             {
                 combo = 0;
                 audioSys.PlayMiss();
-                hud.ShowPopup("MISS", SpaceflyStyle.Coral, 118f);
+                hud.ShowPopup("MISS", SpaceflyStyle.Coral, 140f);
                 reticlePulse = 0f;
             }
         }
@@ -623,7 +623,7 @@ namespace Spacefly
             boostEnergy = SpaceflyRules.BoostAfterDust(boostEnergy);
             audioSys.PlayDust();
             Color dustColor = SpaceflyStyle.Sectors[sector].Dust;
-            hud.ShowPopup("STARDUST  +" + SpaceflyRules.DustScore, dustColor, 100f);
+            hud.ShowPopup("STARDUST  +" + SpaceflyRules.DustScore, dustColor, 120f);
             world.Burst(new Vector3(dx, dy, 1.35f), dustColor, 8, 1.8f);
         }
 
@@ -640,7 +640,7 @@ namespace Spacefly
             boostEnergy = SpaceflyRules.BoostAfterRock(boostEnergy);
             hitFlash = 1f;
             audioSys.PlayHit();
-            hud.ShowPopup("SHIELD  -1", SpaceflyStyle.Coral, 126f);
+            hud.ShowPopup("SHIELD  -1", SpaceflyStyle.Coral, 150f);
             world.Burst(new Vector3(dx, dy, 1.35f), SpaceflyStyle.Coral, 18, 3.5f);
         }
 
