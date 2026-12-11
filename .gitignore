@@ -1,6 +1,11 @@
 Library/
 Temp/
 Logs/
+UserSettings/
+Builds/
+*.apk
+*.aab
 *.csproj
 *.slnx
 .vscode/
+.DS_Store
