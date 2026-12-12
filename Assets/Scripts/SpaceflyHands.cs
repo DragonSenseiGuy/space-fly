@@ -226,7 +226,7 @@ namespace Spacefly
                 {
                     ok = PXR_HandTracking.GetJointLocations(type, ref hand.JointLocations);
                     if (ok && (hand.JointLocations.isActive == 0 || hand.JointLocations.jointLocations == null
-                        || hand.JointLocations.jointCount < 26 || hand.JointLocations.jointLocations.Length < 26))
+                        || hand.JointLocations.jointLocations.Length < 26))
                     {
                         ok = false;
                     }
