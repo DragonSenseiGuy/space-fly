@@ -459,6 +459,7 @@ namespace Spacefly
                 if (ring.Flash > 0f) ring.Flash = Mathf.Max(0f, ring.Flash - dt * 2.4f);
                 float targetPulse = ring.IsTarget ? 0.5f + 0.5f * Mathf.Sin(time * 5.2f) : 0f;
                 ring.Spin += dt * (0.18f + (ring.IsTarget ? 0.32f : 0f) + ring.Flash * 1.6f);
+                ring.Root.localPosition = new Vector3(ring.X, ring.Y, ring.Z);
                 float scale = ring.Radius * (1f + 0.012f * targetPulse + 0.085f * Mathf.Sin(ring.Flash * Mathf.PI));
                 ring.Root.localScale = Vector3.one * scale;
                 ring.Root.localRotation = Quaternion.Euler(0f, 0f, ring.Spin * 14f);
@@ -500,6 +501,7 @@ namespace Spacefly
                 RockObject rock = Rocks[i];
                 if (!rock.Active) continue;
 
+                rock.Root.localPosition = new Vector3(rock.X, rock.Y, rock.Z);
                 rock.Root.Rotate(rock.SpinAxis, 28f * dt, Space.Self);
                 rock.Glow.rotation = face;
                 float pulse = 0.85f + 0.2f * Mathf.Sin(time * 3.8f + rock.X * 2f + rock.Y);
