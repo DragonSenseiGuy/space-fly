@@ -470,6 +470,7 @@ namespace Spacefly
             stateTime = 0f;
             countdown = ResumeCountdownDuration;
             lastCountdownNumber = 2;
+            AlignFlightRoot();
             world.SetReticleVisible(true);
             hands.Recalibrate();
             hands.SetPointer(hands.Left, false, false, 0f);
