@@ -20,6 +20,8 @@ namespace Spacefly
             public bool WasTracked;
             public float LastSeenTime;
             public bool NeedsNeutral;
+            public bool HasCalibrationSample;
+            public Vector3 CalibrationSample;
             public bool PinchHeld;
             public bool PinchStarted;
             public bool PinchEnded;
@@ -90,6 +92,7 @@ namespace Spacefly
         private Vector3 rightNeutral;
         private float leftStableTime;
         private float rightStableTime;
+        private bool calibrationFrozen;
 
         private bool simRequested;
         private Vector2 simSteer;
@@ -144,8 +147,28 @@ namespace Spacefly
             rightStableTime = 0f;
             Left.NeedsNeutral = false;
             Right.NeedsNeutral = false;
+            Left.HasCalibrationSample = false;
+            Right.HasCalibrationSample = false;
+            calibrationFrozen = false;
             Calibrated = false;
             Steer = Vector2.zero;
+        }
+
+        /// <summary>
+        /// Hold calibration during the launch/resume countdown so the neutral
+        /// pose is captured once the player has raised their hands to fly.
+        /// </summary>
+        public void BeginCountdownCalibration()
+        {
+            Recalibrate();
+            calibrationFrozen = true;
+        }
+
+        /// <summary>Capture the handlebar pose now that the countdown has ended.</summary>
+        public void EndCountdownCalibration()
+        {
+            calibrationFrozen = false;
+            Recalibrate();
         }
 
         /// <summary>
@@ -335,6 +358,12 @@ namespace Spacefly
                 return;
             }
 
+            if (calibrationFrozen)
+            {
+                Steer = Vector2.Lerp(Steer, Vector2.zero, 1f - Mathf.Exp(-dt * 10f));
+                return;
+            }
+
             UpdateNeutral(Left, ref hasLeftNeutral, ref leftNeutral, ref leftStableTime, dt);
             UpdateNeutral(Right, ref hasRightNeutral, ref rightNeutral, ref rightStableTime, dt);
             Calibrated = hasLeftNeutral || hasRightNeutral;
@@ -381,6 +410,13 @@ namespace Spacefly
                 stableTime = 0f;
             }
             if (hasNeutral) return;
+
+            if (hand.HasCalibrationSample && Vector3.Distance(hand.Palm, hand.CalibrationSample) > 0.035f)
+            {
+                stableTime = 0f;
+            }
+            hand.CalibrationSample = hand.Palm;
+            hand.HasCalibrationSample = true;
 
             stableTime += dt;
             if (stableTime >= 0.16f)
