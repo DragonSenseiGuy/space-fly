@@ -216,7 +216,7 @@ namespace Spacefly
             world.SetPalette(SpaceflyStyle.Sectors[0], true);
 
             SpawnInitialTrack();
-            hands.Recalibrate();
+            hands.BeginCountdownCalibration();
             hands.SetPointer(hands.Left, false, false, 0f);
             hands.SetPointer(hands.Right, false, false, 0f);
             audioSys.SetBoostLevel(0f);
@@ -237,6 +237,7 @@ namespace Spacefly
             boosting = false;
             boostEnergy = 1f;
             sector = 0;
+            hands.EndCountdownCalibration();
             world.SetPalette(SpaceflyStyle.Sectors[0], true);
             hud.SetCountdown("FLY!", SpaceflyStyle.Gold);
             hud.ShowBanner("SECTOR 1  —  " + SpaceflyStyle.Sectors[0].Name, SpaceflyStyle.Sectors[0].Accent, 2.2f);
@@ -272,6 +273,7 @@ namespace Spacefly
                     stateTime = 0f;
                     speed = SpaceflyRules.BaseSpeed(elapsed);
                     boosting = false;
+                    hands.EndCountdownCalibration();
                     audioSys.PlayGo();
                     hud.SetCountdown("FLY!", SpaceflyStyle.Gold);
                 }
@@ -472,7 +474,7 @@ namespace Spacefly
             lastCountdownNumber = 2;
             AlignFlightRoot();
             world.SetReticleVisible(true);
-            hands.Recalibrate();
+            hands.BeginCountdownCalibration();
             hands.SetPointer(hands.Left, false, false, 0f);
             hands.SetPointer(hands.Right, false, false, 0f);
             audioSys.SetBoostLevel(0f);
@@ -765,7 +767,7 @@ namespace Spacefly
             float timeLeft = SpaceflyRules.TimeLeft(elapsed);
             hud.UpdateHud(dt, timeLeft, score, bestScore, combo, shields, boostEnergy, boosting, sector,
                 SpaceflyStyle.Sectors[sector].Name, ringAlignment, hasNextRing, hands.RealTracked, hands.BothTracked,
-                hands.Calibrated, editorSim || hands.Simulated, hitFlash);
+                hands.Calibrated, phase == GamePhase.Countdown, editorSim || hands.Simulated, hitFlash);
         }
 
         private void UpdateMenuButtons(float dt, float time, bool allowClicks)
