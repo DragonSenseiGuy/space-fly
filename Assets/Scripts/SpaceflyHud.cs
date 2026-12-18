@@ -295,7 +295,7 @@ namespace Spacefly
 
         public void UpdateHud(float dt, float timeLeft, int score, int best, int combo, int shields, float boost,
             bool boosting, int sector, string sectorName, float alignment, bool hasTarget, bool anyHands, bool bothHands,
-            bool calibrated, bool simulated, float hitFlash)
+            bool calibrated, bool countdown, bool simulated, float hitFlash)
         {
             if (hudCanvas == null || !hudCanvas.gameObject.activeSelf) return;
 
@@ -361,6 +361,11 @@ namespace Spacefly
             {
                 trackingText.text = "ONE HAND LOST — KEEP STEERING";
                 trackingText.color = SpaceflyStyle.Gold;
+            }
+            else if (countdown)
+            {
+                trackingText.text = "HANDS UP LIKE HANDLEBARS";
+                trackingText.color = SpaceflyStyle.Cyan;
             }
             else if (!calibrated)
             {
