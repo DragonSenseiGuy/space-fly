@@ -527,7 +527,8 @@ namespace Spacefly
             hands.SetPointer(hands.Left, false, false, 0f);
             hands.SetPointer(hands.Right, false, false, 0f);
             audioSys.SetBoostLevel(0f);
-            audioSys.PlayFinish();
+            if (completed) audioSys.PlayFinish();
+            else audioSys.PlayMiss();
             hud.ShowMenu(MenuMode.Results, lastSummary, muted, bestScore);
             hud.SetMuted(muted);
         }
