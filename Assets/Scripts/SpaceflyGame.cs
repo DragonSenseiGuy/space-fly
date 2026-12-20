@@ -11,8 +11,8 @@ namespace Spacefly
         private const float CountdownDuration = 3.0f;
         private const float ResumeCountdownDuration = 2.0f;
         private const float FirstRingZ = 24f;
-        private const float RingSpacing = 15f;
-        private const float SpawnZ = 69f;
+        private const float RingSpacing = 18f;
+        private const float SpawnZ = 78f;
         private const float DeactivateZ = -4f;
         private const float ShipMaxX = 2.1f;
         private const float ShipMaxY = 1.2f;
@@ -689,11 +689,11 @@ namespace Spacefly
             {
                 SpawnDustBetween(lastSpawnedX, lastSpawnedY, lastSpawnedZ, x, y, z);
 
-                float predictedPass = elapsed + z / 15f;
+                float predictedPass = elapsed + z / 18f;
                 int predictedSector = SpaceflyRules.SectorAt(Mathf.Min(SpaceflyRules.RunDuration - 0.01f, predictedPass));
                 if (spawnedRingCount >= 6 && predictedSector >= 1 && (spawnedRingCount % 2 == 0 || predictedSector >= 2))
                 {
-                    SpawnRockBetween(lastSpawnedX, lastSpawnedY, lastSpawnedZ, x, y, z);
+                    SpawnRockBesideRing(x, y, z);
                 }
             }
 
@@ -718,7 +718,7 @@ namespace Spacefly
             for (int k = 0; k < 2; k++)
             {
                 float t = k == 0 ? 0.34f : 0.67f;
-                float offset = (k == 0 ? 0.55f : -0.55f) * side;
+                float offset = (k == 0 ? 0.82f : -0.82f) * side;
                 float x = Mathf.Clamp(Mathf.Lerp(ax, bx, t) + px * offset, -1.75f, 1.75f);
                 float y = Mathf.Clamp(Mathf.Lerp(ay, by, t) + py * offset, -1.0f, 1.0f);
                 float z = Mathf.Lerp(az, bz, t);
@@ -736,31 +736,38 @@ namespace Spacefly
             }
         }
 
-        private void SpawnRockBetween(float ax, float ay, float az, float bx, float by, float bz)
+        private void SpawnRockBesideRing(float ringX, float ringY, float ringZ)
         {
-            float dx = bx - ax;
-            float dy = by - ay;
-            float length = Mathf.Sqrt(dx * dx + dy * dy);
-            float px = length > 0.01f ? -dy / length : 0f;
-            float py = length > 0.01f ? dx / length : 1f;
-            float side = (spawnedRingCount % 3 == 0) ? -1f : 1f;
-            float offset = 1.16f + NextFloat() * 0.20f;
-            float t = 0.5f;
-
-            float x = Mathf.Clamp(Mathf.Lerp(ax, bx, t) + px * offset * side, -1.85f, 1.85f);
-            float y = Mathf.Clamp(Mathf.Lerp(ay, by, t) + py * offset * side, -1.05f, 1.05f);
-            float z = Mathf.Lerp(az, bz, t) + NextRange(-0.8f, 0.8f);
-
-            RockObject rock = null;
-            for (int i = 0; i < world.Rocks.Count; i++)
+            float angle = NextFloat() * Mathf.PI * 2f;
+            for (int attempt = 0; attempt < 8; attempt++)
             {
-                if (!world.Rocks[i].Active)
+                float radius = 1.88f + NextFloat() * 0.20f;
+                float x = ringX + Mathf.Cos(angle) * radius;
+                float y = ringY + Mathf.Sin(angle) * radius;
+                if (x >= -1.95f && x <= 1.95f && y >= -1.15f && y <= 1.15f)
                 {
-                    rock = world.Rocks[i];
-                    break;
+                    float dx = x - ringX;
+                    float dy = y - ringY;
+                    if (dx * dx + dy * dy >= 1.78f * 1.78f)
+                    {
+                        RockObject rock = null;
+                        for (int i = 0; i < world.Rocks.Count; i++)
+                        {
+                            if (!world.Rocks[i].Active)
+                            {
+                                rock = world.Rocks[i];
+                                break;
+                            }
+                        }
+                        if (rock != null)
+                        {
+                            rock.SetPose(x, y, ringZ + NextRange(-0.6f, 0.6f), SpaceflyRules.RockRadius);
+                        }
+                        return;
+                    }
                 }
+                angle += 2.399963f;
             }
-            if (rock != null) rock.SetPose(x, y, z, SpaceflyRules.RockRadius);
         }
 
         private void UpdateHudFromState(float dt, float time)
