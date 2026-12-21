@@ -13,7 +13,7 @@ You are the pilot of a tiny star-skiff threading a collapsing comet lane. Raise 
 ## What is in the game
 
 - **75-second run** across three sectors: **Cyan Drift**, **Violet Rift**, and **Solar Crown**.
-- **Hands-only flight.** Both hands are tracked through PICO's native hand API. The neutral "handlebar" pose is captured automatically after a short countdown. Moving your hands left/right/up/down steers the skiff; one lost hand still steers, and losing both drifts you back to center.
+- **Hands-only flight.** Both hands are tracked through PICO's native hand API. The neutral "handlebar" pose is captured when the countdown ends, once your hands are raised and still. Moving your hands left/right/up/down steers the skiff; one lost hand still steers, and losing both drifts you back to center.
 - **Pinch boost.** Pinch index finger and thumb on either hand while flying to burn Comet Boost: 35% more speed and 50% more ring points. Boost drains while held and refills from stardust.
 - **Ring gates.** Thread a ring to build a combo up to ×8. Pass near the center for a Perfect bonus. A miss resets the combo.
 - **Stardust and debris.** Stardust adds points and boost energy. Floating debris costs a shield and a quarter of your boost; lose all three shields and the skiff goes down.
@@ -55,6 +55,7 @@ Comet Boost drains at 0.20 per second while held (5 seconds from full).
 - **Hands:** `handTracking: 1`, `handTrackingSupportType: HandsOnly` (1), `highFrequencyHand: 1`, adaptive hand scale off. No controller prefabs or controller input bindings are used.
 - **Pass-through:** off; this is an opaque space experience.
 - **XR origin:** Device tracking origin, Camera Offset at zero, matching PICO's official hand sample so hand joints and the HMD camera share one space.
+- **Unity 6 validation settings:** Run In Background enabled, MRC enabled on `PXR_Manager`, default display refresh rate, and Optimize Buffer Discards enabled for Vulkan.
 - **PICO SDK:** `com.bytedance.pico.xr` pinned to PICO-Unity-SDK branch `6.3.0`, commit [`a4010e79840d27b66e1dc564784217f7a1ea6654`](https://github.com/Pico-Developer/PICO-Unity-SDK/commit/a4010e79840d27b66e1dc564784217f7a1ea6654) (package version 6.3.2).
 - **Unity:** `6000.6.12f1` (revision `ab2f669eaf9f`), the highest final 6000.6 patch returned by Unity's release API when this project was prepared on 2026-12-29.
 - **Build target:** Android, IL2CPP, ARM64, Input System package, URP.
