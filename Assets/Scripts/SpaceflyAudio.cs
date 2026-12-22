@@ -182,7 +182,8 @@ namespace Spacefly
             float bpm = 90f;
             float beat = 60f / bpm;
             float bar = beat * 4f;
-            float duration = bar * 4f;
+            int bars = 8;
+            float duration = bar * bars;
             int samples = (int)Math.Round(duration * MusicRate);
             float[] data = new float[samples];
 
@@ -193,23 +194,27 @@ namespace Spacefly
                 new[] { 48, 55, 60, 64 },
                 new[] { 43, 55, 59, 62 }
             };
-            int[] arpOrder = { 1, 2, 3, 2, 1, 3, 2, 3 };
+            int[] arpOrderA = { 1, 2, 3, 2, 1, 3, 2, 3 };
+            int[] arpOrderB = { 1, 3, 2, 3, 1, 2, 3, 2 };
 
-            for (int c = 0; c < 4; c++)
+            for (int b = 0; b < bars; b++)
             {
-                float barStart = c * bar;
-                int[] chord = chords[c];
+                int chordIndex = b % 4;
+                float barStart = b * bar;
+                int[] chord = chords[chordIndex];
+                bool secondPass = b >= 4;
+                int[] arpOrder = secondPass ? arpOrderB : arpOrderA;
                 AddBass(data, MusicRate, barStart, chord[0], 2.0f, 0.30f);
                 for (int n = 1; n < 4; n++)
                 {
-                    AddPad(data, MusicRate, barStart, bar, Midi(chord[n]), 0.115f, c * 0.4f + n);
-                    AddPad(data, MusicRate, barStart, bar, Midi(chord[n] + 12), 0.045f, c * 0.3f + n + 2f);
+                    AddPad(data, MusicRate, barStart, bar, Midi(chord[n]), 0.115f, chordIndex * 0.4f + n);
+                    AddPad(data, MusicRate, barStart, bar, Midi(chord[n] + 12), 0.045f, chordIndex * 0.3f + n + 2f);
                 }
                 for (int step = 0; step < 8; step++)
                 {
                     int note = chord[arpOrder[step]];
-                    if (step == 3 || step == 7) note += 12;
-                    AddPluck(data, MusicRate, barStart + step * beat * 0.5f, Midi(note), 0.55f, 0.20f);
+                    if (step == 3 || step == 7 || (secondPass && step == 5)) note += 12;
+                    AddPluck(data, MusicRate, barStart + step * beat * 0.5f, Midi(note), 0.55f, secondPass ? 0.22f : 0.20f);
                 }
                 AddSoftPulse(data, MusicRate, barStart, beat, 0.09f);
                 AddSoftPulse(data, MusicRate, barStart + beat * 2f, beat, 0.07f);
@@ -248,6 +253,7 @@ namespace Spacefly
             int samples = (int)(duration * SfxRate);
             float[] data = new float[samples];
             AddBell(data, SfxRate, 0f, frequency, duration, peak);
+            Normalize(data, peak);
             return MakeClip(name, data, SfxRate);
         }
 
@@ -259,6 +265,7 @@ namespace Spacefly
             AddBell(data, SfxRate, 0f, Midi(81), 0.8f, 0.5f);
             AddBell(data, SfxRate, 0.06f, Midi(88), 0.7f, 0.36f);
             AddBell(data, SfxRate, 0.12f, Midi(93), 0.6f, 0.22f);
+            Normalize(data, 0.72f);
             return MakeClip("Perfect Chime", data, SfxRate);
         }
 
@@ -270,6 +277,7 @@ namespace Spacefly
             AddBell(data, SfxRate, 0f, Midi(84), 0.3f, 0.55f);
             AddBell(data, SfxRate, 0.035f, Midi(88), 0.28f, 0.42f);
             AddBell(data, SfxRate, 0.07f, Midi(93), 0.25f, 0.25f);
+            Normalize(data, 0.62f);
             return MakeClip("Stardust Sparkle", data, SfxRate);
         }
 
