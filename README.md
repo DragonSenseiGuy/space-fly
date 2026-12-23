@@ -131,6 +131,7 @@ What was actually run in the preparation environment (a Linux orb with no Unity 
 
 - **C# compile check against API stubs:** all runtime scripts and the Editor build script compile with 0 errors in three configurations: Editor + PICO define, device + PICO define, and no-PICO fallback. The stubs mirror the Unity, UGUI, and PICO signatures used; they are not Unity's assemblies, so a real Unity compile is still required.
 - **Pure rule tests:** 88/88 checks passed for time/speed pacing, sector boundaries, ring/perfect/dust/debris geometry boundaries, combo scoring and capping, boost multipliers, finish bonuses, and boost drain/refill. Run with a plain .NET harness against `Assets/Scripts/SpaceflyRules.cs`.
+- **Runtime audio synthesis check:** the actual `SpaceflyAudio.Build()` code was executed with functional audio stubs; 163/163 checks passed for clip lengths, finite samples, non-clipping peaks, source routing, mute, and boost fade in/out.
 - **Static project checks:** manifest JSON parses; the scene GUID in Build Settings matches `Assets/Scenes/Spacefly.unity`; the scene's `SpaceflyGame` script GUID matches its `.meta`; PICO assets point at the pinned SDK GUIDs; hands-only and high-frequency hand flags are set; the build scene is present.
 - **Design previews:** the menu and HUD mockups in `docs/` were rendered and inspected for layout, contrast, and overlap. They are not engine captures.
 
