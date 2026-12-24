@@ -292,7 +292,7 @@ namespace Spacefly
                 audioSys.PlayBeep();
             }
 
-            world.SetTrackOffset(Vector2.zero);
+            world.SetTrackOffset(shipOffset);
             UpdateTargeting();
             world.Tick(dt, time, 0.45f, 0f, 0f, 0f, 0f, reticleColor, reticlePulse);
             UpdateHudFromState(dt, time);
@@ -473,6 +473,7 @@ namespace Spacefly
             countdown = ResumeCountdownDuration;
             lastCountdownNumber = 2;
             AlignFlightRoot();
+            world.SetTrackOffset(shipOffset);
             world.SetReticleVisible(true);
             hands.BeginCountdownCalibration();
             hands.SetPointer(hands.Left, false, false, 0f);
