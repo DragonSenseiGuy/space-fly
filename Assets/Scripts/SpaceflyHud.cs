@@ -541,8 +541,7 @@ namespace Spacefly
             AddImage(hudCanvas, "Boost Back", SpaceflyStyle.PanelLight,
                 new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-44f, -166f), new Vector2(264f, 14f));
             boostFill = AddImage(hudCanvas, "Boost Fill", SpaceflyStyle.Gold,
-                new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(0f, 0.5f), new Vector2(-44f - 264f, -159f), new Vector2(264f, 10f));
-            boostFill.rectTransform.pivot = new Vector2(0f, 0.5f);
+                new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(0f, 0.5f), new Vector2(-44f - 264f, -173f), new Vector2(264f, 10f));
 
             alignHintText = AddText(hudCanvas, "Align Hint", string.Empty, 24, SpaceflyStyle.White, TextAnchor.MiddleCenter,
                 new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, 68f), new Vector2(700f, 36f), FontStyle.Bold);
