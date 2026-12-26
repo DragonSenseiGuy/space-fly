@@ -548,9 +548,9 @@ namespace Spacefly
             countdownText = AddText(hudCanvas, "Countdown", string.Empty, 150, SpaceflyStyle.White, TextAnchor.MiddleCenter,
                 new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, 8f), new Vector2(800f, 220f), FontStyle.Bold);
             bannerText = AddText(hudCanvas, "Banner", string.Empty, 40, SpaceflyStyle.Gold, TextAnchor.MiddleCenter,
-                new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, 188f), new Vector2(1000f, 60f), FontStyle.Bold);
+                new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, -175f), new Vector2(1000f, 60f), FontStyle.Bold);
             trackingText = AddText(hudCanvas, "Tracking Warning", string.Empty, 24, SpaceflyStyle.Gold, TextAnchor.MiddleCenter,
-                new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, -118f), new Vector2(760f, 36f), FontStyle.Bold);
+                new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, -108f), new Vector2(760f, 36f), FontStyle.Bold);
             AddText(hudCanvas, "Boost Hint", "PINCH EITHER HAND TO BOOST", 19, SpaceflyStyle.Muted, TextAnchor.LowerCenter,
                 new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 34f), new Vector2(620f, 28f));
 
