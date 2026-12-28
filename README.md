@@ -8,6 +8,8 @@ You are the pilot of a tiny star-skiff threading a collapsing comet lane. Raise 
 
 ![Spacefly flight HUD concept preview](docs/preview-flight.png)
 
+![Spacefly results card concept preview](docs/preview-results.png)
+
 > The images above are **design mockups** built from the game's real palette, canvas coordinates, and font sizes. They are not Unity captures. See [Verification](#verification) for what has and has not been run.
 
 ## What is in the game
@@ -133,7 +135,7 @@ What was actually run in the preparation environment (a Linux orb with no Unity 
 - **Pure rule tests:** 88/88 checks passed for time/speed pacing, sector boundaries, ring/perfect/dust/debris geometry boundaries, combo scoring and capping, boost multipliers, finish bonuses, and boost drain/refill. Run with a plain .NET harness against `Assets/Scripts/SpaceflyRules.cs`.
 - **Runtime audio synthesis check:** the actual `SpaceflyAudio.Build()` code was executed with functional audio stubs; 163/163 checks passed for clip lengths, finite samples, non-clipping peaks, source routing, mute, and boost fade in/out.
 - **Static project checks:** manifest JSON parses; the scene GUID in Build Settings matches `Assets/Scenes/Spacefly.unity`; the scene's `SpaceflyGame` script GUID matches its `.meta`; PICO assets point at the pinned SDK GUIDs; hands-only and high-frequency hand flags are set; the build scene is present.
-- **Design previews:** the menu and HUD mockups in `docs/` were rendered and inspected for layout, contrast, and overlap. They are not engine captures.
+- **Design previews:** the menu, flight HUD, and results card mockups in `docs/` were rendered and inspected for layout, contrast, and overlap. They are not engine captures.
 
 Not yet verified:
 
